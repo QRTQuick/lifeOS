@@ -10,6 +10,9 @@ CFLAGS = -g -m32 -ffreestanding -fno-pie -fno-stack-protector -nostdlib -Iinclud
 # Default build target
 all: build/lifeos.iso
 
+# Build ISO target
+iso: build/lifeos.iso
+
 # Run QEMU
 run: build/lifeos.iso
 	qemu-system-i386 -cdrom build/lifeos.iso

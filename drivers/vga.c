@@ -50,6 +50,16 @@ void vga_print_at(char *message, int col, int row) {
         if (message[i] == '\n') {
             row = offset / (2 * MAX_COLS);
             offset = (row + 1) * MAX_COLS * 2;
+        } else if (message[i] == '\r') {
+            row = offset / (2 * MAX_COLS);
+            offset = row * MAX_COLS * 2;
+        } else if (message[i] == '\b') {
+            if (offset > 0) {
+                offset -= 2;
+                uint8_t *video_memory = (uint8_t*)VIDEO_ADDRESS;
+                video_memory[offset] = ' ';
+                video_memory[offset+1] = WHITE_ON_BLACK;
+            }
         } else {
             uint8_t *video_memory = (uint8_t*)VIDEO_ADDRESS;
             video_memory[offset] = message[i];

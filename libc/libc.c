@@ -65,3 +65,18 @@ void strcat(char *dest, char *src) {
     }
     dest[i] = '\0';
 }
+
+char *strrchr(char *s, int c) {
+    char *last = 0;
+    int i = 0;
+    while (s[i] != '\0') {
+        if (s[i] == (char)c) {
+            last = &s[i];
+        }
+        i++;
+    }
+    if (c == '\0') {
+        return &s[i];
+    }
+    return last;
+}

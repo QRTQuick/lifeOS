@@ -27,7 +27,7 @@ load_kernel:
     call print_string
 
     mov bx, KERNEL_OFFSET
-    mov dh, 32           ; Load 32 sectors (adjust as needed)
+    mov dh, 80           ; Load 80 sectors (adjust as needed)
     mov dl, [BOOT_DRIVE]
     call disk_load
     ret

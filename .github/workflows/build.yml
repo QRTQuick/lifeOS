@@ -1,0 +1,39 @@
+name: Build LifeOS
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Install Build Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y nasm gcc-multilib build-essential xorriso
+
+    - name: Compile and Build ISO
+      run: |
+        make clean
+        make
+
+    - name: Verify Build
+      run: |
+        if [ ! -f "build/lifeos.iso" ]; then
+          echo "Error: lifeos.iso was not generated!"
+          exit 1
+        fi
+        echo "Build successful! lifeos.iso generated successfully."
+
+    - name: Upload ISO Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: LifeOS-ISO
+        path: build/lifeos.iso

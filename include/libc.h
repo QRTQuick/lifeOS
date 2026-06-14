@@ -12,5 +12,6 @@ void itoa(int n, char *str);
 int strcmp(char *s1, char *s2);
 void strcpy(char *dest, char *src);
 void strcat(char *dest, char *src);
+char *strrchr(char *s, int c);
 
 #endif
